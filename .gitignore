@@ -15,3 +15,6 @@ capturas/
 *.har
 .env
 .DS_Store
+
+.ruff_cache/
+.coverage.*

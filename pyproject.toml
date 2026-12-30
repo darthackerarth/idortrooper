@@ -1,27 +1,44 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "idor-hunter"
-version = "0.1.0"
-description = "Authorization Differential Analyzer for IDOR/BOLA candidates"
+dynamic = ["version"]
+description = "Offline authorization contract regression runner"
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "MIT" }
-authors = [{ name = "idor-hunter contributors" }]
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "idor-hunter contributors"}]
 dependencies = []
 
-[project.optional-dependencies]
-dev = ["pytest>=8.0"]
+[project.urls]
+Repository = "https://github.com/darthackerarth/idortrooper"
 
 [project.scripts]
 idortrooper = "idor_hunter.cli:main"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools.dynamic]
+version = {attr = "idor_hunter.__version__"}
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
-addopts = "-q"
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "S"]
+per-file-ignores = {"tests/*.py" = ["S101"], "benchmarks/*.py" = ["S101"]}
+
+[tool.coverage.run]
+branch = true
+source = ["idor_hunter"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true

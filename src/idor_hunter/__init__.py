@@ -1,2 +1,3 @@
-"""idor-hunter — Authorization Differential Analyzer (V1)."""
-__version__ = "0.1.0"
+"""IDORTrooper authorization contract runner."""
+
+__version__ = "2.0.0"
