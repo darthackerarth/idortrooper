@@ -280,7 +280,7 @@ def test_cli_exit_codes_and_capture(tmp_path, capsys):
     path.write_text(json.dumps(data))
     assert main(args) == 3
     assert main([*args, "--dry-run"]) == 3
-    path.write_text("GET /sensitive HTTP/1.1\r\nHost: SECRET\r\n\r\n")
+    path.write_bytes(b"GET /sensitive HTTP/1.1\r\nHost: SECRET\r\n\r\n")
     assert main(["parse", str(path)]) == 0
     assert "SECRET" not in capsys.readouterr().out
 
