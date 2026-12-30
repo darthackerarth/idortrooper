@@ -72,4 +72,6 @@ and the [Reforge audit](docs/reforge.md).
 
 ## License and author
 
-MIT. See [LICENSE](LICENSE). Created by [darthackerarth](https://github.com/darthackerarth).
+MIT. See [LICENSE](LICENSE). Original authorship is credited to the
+idor-hunter contributors. The project is maintained by
+[darthackerarth](https://github.com/darthackerarth).
