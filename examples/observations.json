@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "suite": "hangar-fixture",
+  "revision": "1",
+  "observations": [
+    {"case": "owner", "principal": "pilot", "resource": "flight-plan", "action": "read", "status": 200, "json": {"state": "ready", "trace": "synthetic"}},
+    {"case": "guest", "principal": "guest", "resource": "flight-plan", "action": "read", "status": 404, "json": {"message": "not-found"}}
+  ]
+}

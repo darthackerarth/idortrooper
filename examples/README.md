@@ -1,11 +1,13 @@
-# Examples
+# Local authorization lab
 
-- `request_a.txt` — Account A requesting `/api/projects/12345`.
-- `request_b.txt` — Account B requesting the same object.
+`contract.json` declares an allowed read and an explicitly denied read of a
+synthetic flight plan. `observations.json` contains the corresponding test
+outcomes. From the project root run:
 
-Try:
+```sh
+idortrooper run --contract examples/contract.json --observations examples/observations.json
+idortrooper demo --format json
+```
 
-```bash
-idor-hunter parse examples/request_a.txt
-idor-hunter detect examples/request_a.txt
-idor-hunter analyze examples/request_a.txt examples/request_b.txt
+The demo runs a separate three-case policy in process. The fixture covers an
+owner, a collaborator and a guest. All accounts and responses are synthetic.

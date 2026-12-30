@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "suite": "hangar-fixture",
+  "revision": "1",
+  "principals": {"pilot": "owner", "guest": "viewer"},
+  "resources": ["flight-plan"],
+  "actions": ["read"],
+  "cases": [
+    {
+      "id": "owner", "principal": "pilot", "resource": "flight-plan", "action": "read",
+      "expect": "allow", "statuses": [200],
+      "checks": [{"path": "/state", "operator": "equals", "value": "ready"}]
+    },
+    {
+      "id": "guest", "principal": "guest", "resource": "flight-plan", "action": "read",
+      "expect": "deny", "statuses": [404], "control": "owner",
+      "checks": [{"path": "/state", "operator": "absent"}]
+    }
+  ]
+}
